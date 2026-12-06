@@ -1,0 +1,15 @@
+dataset_root: data/raw/cropandweed
+archive_dir: data/raw/archives
+inventory_dir: data/metadata/cropandweed
+analysis_dir: results/phase1
+taxonomy_path: configs/cropandweed_taxonomy.yaml
+expected_size: [1920, 1088]
+expected_counts:
+  images: 8034
+  instances: 111953
+  sessions: 929
+  subsets:
+    Experimental: {images: 4990, instances: 66877, sessions: 665}
+    Application: {images: 3044, instances: 45076, sessions: 264}
+patch_sizes: [448, 512, 768, 1024]
+duplicate_hamming_threshold: 5

@@ -1,0 +1,13 @@
+# CPU data analysis, preprocessing, and tests.
+numpy
+pandas
+Pillow
+matplotlib
+PyYAML
+pytest
+nbformat
+nbclient
+ipykernel
+albumentations==2.0.8
+opencv-python-headless==5.1.0.95
+scipy

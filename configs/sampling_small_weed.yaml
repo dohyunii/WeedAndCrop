@@ -1,0 +1,5 @@
+profiles:
+  small_weed:
+    weed_probability: 0.5
+    random_probability: 0.5
+    max_weed_component_pixels: 256

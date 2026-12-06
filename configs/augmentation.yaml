@@ -1,0 +1,30 @@
+profiles:
+  none: []
+  geometric: [geometric]
+  photometric: [photometric]
+  degradation: [degradation]
+  geometric_photometric: [geometric, photometric]
+  combined: [geometric, photometric, degradation]
+
+groups:
+  geometric:
+    horizontal_flip: {p: 0.5}
+    vertical_flip: {p: 0.5}
+    rotate90: {p: 0.5}
+    scale: {scale: [0.9, 1.1], p: 0.25}
+    random_crop: {scale: [0.82, 1.0], p: 0.25}
+  photometric:
+    brightness_contrast: {brightness_limit: 0.15, contrast_limit: 0.15, p: 0.35}
+    hue_saturation: {hue_shift_limit: 6, sat_shift_limit: 12, val_shift_limit: 0, p: 0.25}
+    gamma: {gamma_limit: [85, 115], p: 0.2}
+    shadow:
+      shadow_roi: [0.0, 0.0, 1.0, 1.0]
+      num_shadows_limit: [1, 2]
+      shadow_dimension: 4
+      shadow_intensity_range: [0.2, 0.4]
+      p: 0.2
+  degradation:
+    gaussian_noise: {std_range: [0.01, 0.025], p: 0.12}
+    gaussian_blur: {blur_limit: [3, 5], sigma_limit: [0.4, 1.1], p: 0.08}
+    motion_blur: {blur_limit: [3, 5], allow_shifted: false, p: 0.08}
+    compression: {quality_range: [65, 90], compression_type: jpeg, p: 0.1}

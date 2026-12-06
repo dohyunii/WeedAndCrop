@@ -1,0 +1,4 @@
+# Install matching GPU wheels for your runtime with the official PyTorch selector.
+-r requirements.txt
+torch>=2.5
+torchvision>=0.20

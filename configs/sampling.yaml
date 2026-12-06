@@ -1,0 +1,14 @@
+# The class-aware mixture specifies requested modes. An image may lack an
+# eligible patch, in which case the selector records its uniform fallback.
+profiles:
+  uniform:
+    weed_probability: 0.0
+    random_probability: 1.0
+    crop_dominant_probability: 0.0
+  class_aware:
+    weed_probability: 0.5
+    random_probability: 0.3
+    crop_dominant_probability: 0.2
+    min_crop_fraction: 0.02
+    max_weed_fraction: 0.002
+    crop_attempts: 16

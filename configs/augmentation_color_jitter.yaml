@@ -1,0 +1,7 @@
+profiles:
+  color_jitter: [photometric]
+
+groups:
+  photometric:
+    brightness_contrast: {brightness_limit: 0.12, contrast_limit: 0.12, p: 0.5}
+    hue_saturation: {hue_shift_limit: 4, sat_shift_limit: 8, val_shift_limit: 0, p: 0.35}

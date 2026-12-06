@@ -1,0 +1,14 @@
+{
+  "split_manifest_sha256": "ef1c03c67c2df1898f7f06d220795241dcea7db0606f67c08f91251716c4cee7",
+  "image_count": 1208,
+  "checkpoints": {
+    "bb9694c50429a00eecef47bd9882a37048a48c43a5bd835934edddbd3b2c3922": {
+      "role": "primary_control",
+      "epoch": 5
+    },
+    "deec0a2355bcfb4d00d40d47f6216ea8b2da2ed45d69eadab31c964adef14c23": {
+      "role": "crop_protection_comparison",
+      "epoch": 5
+    }
+  }
+}

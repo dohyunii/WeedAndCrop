@@ -1,0 +1,35 @@
+model: dinov3_vitl16_fusion
+fusion:
+  blocks:
+  - 6
+  - 12
+  - 18
+  - 24
+  projection_channels: 128
+num_classes: 3
+ignore_index: 255
+image_size: 768
+optimizer: adamw
+learning_rate: 0.0001
+weight_decay: 0.01
+epochs: 10
+scheduler: cosine
+seed: 42
+loss:
+  cross_entropy: 1.0
+  dice: 1.0
+data:
+  manifest: data/splits/cropandweed-v1/split_manifest.csv
+  preprocessing_profile: dinov3_native
+  mode: native
+  sampling: uniform
+  augmentation: none
+training:
+  batch_size: 4
+  workers: 4
+  precision: bf16
+fine_tuning:
+  train_last_blocks: 4
+  encoder_learning_rate: 1.0e-05
+  parent_epoch: 8
+  parent_run_fingerprint: 7e197e4c219dd3ff829a9ab0afc68ffa9c5287c682d1943f9cb09c86d39a56be

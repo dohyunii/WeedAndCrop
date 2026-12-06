@@ -1,0 +1,17 @@
+seed: 42
+native_size: [1088, 1920]
+overlap: 0.25
+weed_probability: 0.0
+profiles:
+  resnet34_whole:
+    mode: whole
+    size: 512
+    interpolation: bilinear
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+  dinov3_native:
+    mode: native
+    size: 512
+    interpolation: bicubic
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]

@@ -1,0 +1,13 @@
+profiles:
+  color_jitter_shadow: [photometric]
+
+groups:
+  photometric:
+    brightness_contrast: {brightness_limit: 0.12, contrast_limit: 0.12, p: 0.5}
+    hue_saturation: {hue_shift_limit: 4, sat_shift_limit: 8, val_shift_limit: 0, p: 0.35}
+    shadow:
+      shadow_roi: [0.0, 0.0, 1.0, 1.0]
+      num_shadows_limit: [1, 2]
+      shadow_dimension: 4
+      shadow_intensity_range: [0.2, 0.4]
+      p: 0.35
