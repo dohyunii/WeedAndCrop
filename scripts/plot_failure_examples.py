@@ -108,7 +108,7 @@ def main():
         axs[0].text(0, -0.035, f"{row.image_id}\n{kind}", transform=axs[0].transAxes,
                     ha="left", va="top", fontsize=8)
         print(kind, row.image_id, view, count)
-    for ax, title in zip(axes[0], ("RGB", "Ground truth", "E11 control", "E11 crop protection"), strict=True):
+    for ax, title in zip(axes[0], ("RGB", "Ground truth", "DINOv3 hybrid control", "DINOv3 crop protection"), strict=True):
         ax.set_title(title, fontsize=11)
     fig.legend(handles=[Patch(color="#3ecaeB", label="Crop"), Patch(color="#ff7734", label="Weed")],
                loc="lower center", ncol=2, frameon=False)

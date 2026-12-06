@@ -63,7 +63,7 @@
 - For the matched small-weed follow-up, request component-centered crops with probability 0.5. Sample uniformly among eligible eight-connected weed regions of at most 256 mapped pixels and fall back to uniform native crop origins when none exist. Use E11 control epoch 5, keep the control loss and architecture, and compare on the frozen validation split.
 
 - Test skip fusion with PCA jitter as a separate matched arm, using the same training-only PCA preset, parent, and schedule as PCA alone. Keep the evaluation on frozen validation images.
- 
+
 
 - Freeze the exploratory treatment simulation to validation predictions. Use centers spaced eight native pixels apart where the mask predicts weed, circular radii of 4, 8, and 12 pixels, and either no predicted-crop guard or an extra margin of 0, 4, or 8 pixels beyond the footprint. Exclude windows crossing ignore labels or image borders. Count each spot that touches a labeled crop and pool unique treated pixels; count a small weed component as reached at 50% treatment coverage. These dimensions are in pixels and do not assume a physical nozzle size.
 

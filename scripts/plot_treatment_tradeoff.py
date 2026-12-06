@@ -12,7 +12,7 @@ from matplotlib.ticker import PercentFormatter
 
 
 MODELS = {
-    "e11_protection": ("E11 crop protection", "#007a79"),
+    "e11_protection": ("DINOv3 crop protection", "#007a79"),
     "dinov3_small_weed_v1": ("Small-weed sampling", "#9c581b"),
     "dinov3_detail_combined_v1": ("Skip + standard jitter", "#6753a3"),
 }
@@ -61,7 +61,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True, help="Output base path for PNG and PDF")
     args = parser.parse_args()
     data, image_count = read_reports(args.reports)
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5.6), sharex=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11, 6), sharex=True)
     for ax, key, title, limits in zip(
         axes, ("coverage", "background"), ("Small weed regions reached", "Treated area on background"),
         ((.15, .77), (.07, .39)), strict=True,
@@ -89,7 +89,7 @@ def main():
                  color="#2d3440", linestyle="--", linewidth=1.15, zorder=2)
     model_handles = [Line2D([], [], marker="o", linestyle="none", color=color, label=label)
                      for label, color in MODELS.values()]
-    model_handles.append(Line2D([], [], linestyle="--", color="#2d3440", label="Best within contact budget"))
+    frontier_handle = Line2D([], [], linestyle="--", color="#2d3440", label="Best coverage within budget")
     radius_handles = [Line2D([], [], marker=marker, linestyle="none", color="#394150", label=f"{radius} px")
                       for radius, marker in RADIUS_MARKERS.items()]
     guard_handles = [Line2D([], [], marker="o", linestyle="none", color="#394150", alpha=alpha, label=label)
@@ -97,14 +97,19 @@ def main():
     fig.suptitle("Simulated weed treatment trade-offs", x=.073, ha="left", y=.97, fontsize=18, fontweight="bold")
     fig.text(.073, .908, f"{image_count:,} frozen validation images · 8 px center spacing · 36 tested settings",
              fontsize=10, color="#475569")
-    fig.legend(handles=model_handles, loc="lower left", bbox_to_anchor=(.064, .144), ncol=4, frameon=False)
-    fig.legend(handles=radius_handles, title="Footprint radius", loc="lower left",
-               bbox_to_anchor=(.064, .057), ncol=3, frameon=False)
-    fig.legend(handles=guard_handles, title="Extra margin around predicted crops", loc="lower left",
-               bbox_to_anchor=(.435, .057), ncol=4, frameon=False)
-    fig.text(.073, .038, "A small region is reached at ≥50% area coverage. Pixel footprints assume perfect alignment.",
-             fontsize=9, color="#475569")
-    fig.subplots_adjust(left=.074, right=.975, top=.836, bottom=.30, wspace=.19)
+    legend_options = dict(loc="upper left", frameon=False, alignment="left",
+                          borderaxespad=0, handletextpad=.45, columnspacing=1.35, fontsize=9)
+    fig.legend(handles=model_handles, title="Model (color)", bbox_to_anchor=(.074, .240),
+               ncol=3, **legend_options)
+    fig.legend(handles=[frontier_handle], title="Dashed line (left panel)", bbox_to_anchor=(.675, .240),
+               **legend_options)
+    fig.legend(handles=radius_handles, title="Footprint radius (shape)", bbox_to_anchor=(.074, .143),
+               ncol=3, **legend_options)
+    fig.legend(handles=guard_handles, title="Crop guard (marker opacity)", bbox_to_anchor=(.675, .143),
+               ncol=4, **legend_options)
+    fig.add_artist(Line2D([.074, .975], [.262, .262], transform=fig.transFigure,
+                          color="#e4e7eb", linewidth=.8))
+    fig.subplots_adjust(left=.074, right=.975, top=.836, bottom=.35, wspace=.19)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     for ext in (".png", ".pdf"):
         fig.savefig(args.output.with_suffix(ext), dpi=220)

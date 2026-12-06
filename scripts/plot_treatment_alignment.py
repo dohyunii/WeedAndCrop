@@ -13,8 +13,8 @@ from matplotlib.ticker import MaxNLocator, PercentFormatter
 
 
 MODELS = {
-    "e11": ("E11 crop protection", "#007a79", "o", 4),
-    "e11-guard8": ("E11 crop protection", "#007a79", "o", 8),
+    "e11": ("DINOv3 crop protection", "#007a79", "o", 4),
+    "e11-guard8": ("DINOv3 crop protection", "#007a79", "o", 8),
     "official-control": ("Official-weight control", "#6753a3", "^", 8),
     "sampling": ("Small-weed sampling", "#9c581b", "s", 8),
     "combined": ("Skip + standard jitter", "#6753a3", "^", 8),
@@ -108,10 +108,6 @@ def main():
     handles, labels = axes[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="lower left", bbox_to_anchor=(.071, .094), ncol=len(handles),
                frameon=False, fontsize=9)
-    fig.text(.08, .072, "Lines show the worst direction for each metric. Shading spans the four cardinal directions.",
-             fontsize=9, color="#475569")
-    fig.text(.08, .032, "Crop guards use planned centers. Coverage uses shifted footprints and requires at least half of each weed region.",
-             fontsize=9, color="#475569")
     fig.subplots_adjust(left=.08, right=.98, top=.79, bottom=.25, wspace=.39)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     for ext in (".png", ".pdf"):

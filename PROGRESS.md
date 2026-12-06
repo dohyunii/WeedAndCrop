@@ -168,5 +168,9 @@
 - Completed the matched E11 protection placement-error simulation on local CPU. At an 8-pixel shift with a 12-pixel radius and 8-pixel guard, E11 reached at least 1,136 small regions with at most 1.223 crop contacts per 1,000 spots, versus 1,316 and 1.300 for official-weight control.
 
 - Updated the final report and placement-error figure with the matched crop guard comparison and the shadow augmentation and masked SSL results.
- 
+
 - Expanded the report research question into four measurable subquestions and added four real validation prediction examples.
+
+- Revised the final report around the problems that motivated each model change, with a conclusion tying the locked evaluation to the matched treatment simulation.
+
+- Updated the report and figure labels with descriptive model names, split main and exploratory comparisons, and distinguished proposed explanations from measured effects.

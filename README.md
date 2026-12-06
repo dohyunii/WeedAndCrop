@@ -137,3 +137,9 @@ Use `RUN_TRAINING=False` if you want to cache the archives on a CPU runtime firs
 For the frozen DINOv3 ViT-L/16 comparison, follow the [E06 setup and GPU benchmark](docs/dinov3.md).
 
 Use the dataset under the upstream noncommercial terms. Keep source files and image-containing figures in the local ignored directories. Cite the WACV 2023 CropAndWeed paper when reporting results. [Dataset license](https://github.com/cropandweed/cropandweed-dataset/blob/e471c47971af431f4fb8d7463f6b4c9e2b3b35fa/LICENCE) · [WACV paper](https://openaccess.thecvf.com/content/WACV2023/papers/Steininger_The_CropAndWeed_Dataset_A_Multi-Modal_Learning_Approach_for_Efficient_Crop_WACV_2023_paper.pdf)
+
+## Image segmentation demo
+
+Open `notebooks/segmentation_demo.ipynb` in Colab. Upload `notebooks/segmentation_code.zip` and the matching `best.pt` and `run_config.json` from your trained DINOv3 run. Run **Load model**, then **Choose a photo**. The trained weights are stored separately.
+
+The editable deck and speaking script are in [presentation.pptx](docs/presentation.pptx) and [presentation_script.docx](docs/presentation_script.docx).

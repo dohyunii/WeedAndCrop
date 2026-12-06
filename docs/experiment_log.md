@@ -139,8 +139,8 @@ The E08 epoch 8 standalone evaluation covered the same 1,208 validation images a
 ## E09 larger native tiles
 
 With randomly initialized official DINOv3 architecture on CPU, one real 768-pixel training crop completed an optimizer step with nonzero encoder gradients. Six validation tiles reconstructed one real 1,088 × 1,920 image and accounted for the expected 2,084,177 valid pixels. All 115 tests and 11 subtests passed. These smoke checks cover geometry and execution. E08 checkpoint loading and A5000 measurements are pending.
- 
- 
+
+
 
 The E09 A5000 benchmark loaded E08 epoch 8 and completed all 16 BF16 steps with batch size four, four workers, and no overflow batches. Throughput was 12.42 images/s and peak reserved VRAM was 3,980 MiB. Release, split, mapping, and parent provenance matched. The log is archived at results/phase5_dinov3/e09_benchmark.log. Full validation is pending.
 
@@ -149,7 +149,7 @@ E09 epoch 1 completed in 1,122.55 seconds with 1,405 optimizer steps, zero overf
 Verified the ten E09 validation confusion matrices against E08's class totals. Epoch 9 reached the highest Weed IoU at 80.84%, with 91.43% weed recall, 87.46% precision, and 0.31% crop-to-weed error. Epoch 10 reached 80.82% Weed IoU. Recorded epoch durations totaled 11,238.52 seconds, with zero overflows and zero FP32 validation retries. Reports are archived in `results/phase5_dinov3/dinov3_768_v1/`. The standalone diagnostics and checkpoint-file check remain pending.
 
 The E09 epoch 9 BF16 standalone report matched the run fingerprint, exact 1,208-image coverage, and training validation class totals. Its confusion matrix differed from the history by 24 in absolute cell counts across 2,522,396,657 valid pixels, changing Weed IoU by about 0.0000043 percentage points. The standalone loader used batch size four and the training validation command used eight. The cause of the tiny numerical difference was not isolated. The pass took 1,220.55 seconds. Weed boundary F1 reached 50.04%, small-component recall dropped to 41.20% (817/1,983), and small-component pixel recall was 40.56%. The report is archived at `results/phase5_dinov3/e09_validation_full_report.json`. The checkpoint's standalone result can be compared with E08, but a matched 512-pixel continuation is needed to isolate the effect of tile size.
- 
+
 
 ## E10 CNN spatial branch
 
@@ -162,7 +162,7 @@ E10 epoch 1 completed in 1,131.26 seconds with 1,405 optimizer steps and zero ov
 Verified all ten E10 validation confusion matrices and matched their class totals to E09. Epoch 5 led at 83.99% Weed IoU, 91.95% weed recall, 90.66% weed precision, and 0.29% crop-to-weed error. Epoch 10 reached 83.89% Weed IoU. The recorded durations totaled 11,280.06 seconds, with zero overflows or FP32 validation retries. Reports are archived at `results/phase5_dinov3/dinov3_spatial_v1/`. The checkpoint file and standalone diagnostics remain to be checked.
 
 The standalone E10 epoch 5 report matched the run fingerprint, the exact 1,208 validation images, and the validation class totals. Its confusion matrix differed from the epoch history by six in summed absolute cell counts over 2,522,396,657 valid pixels. Weed IoU remained 83.99% to two decimals. At batch size four the pass took 1,233.06 seconds. Boundary F1 increased from E09's 50.04% to 66.11% and small-component recall increased from 41.20% (817/1,983) to 48.92% (970/1,983). The ResNet34 baseline retained 55.07% small-component recall. This checkpoint comparison includes additional fine-tuning. The verified report is archived at `results/phase5_dinov3/e10_validation_full_report.json`.
- 
+
 
 ## E11 crop-protection loss
 
@@ -171,7 +171,7 @@ A synthetic CPU check verified that the added penalty pushes down the weed logit
 Both A5000 benchmarks loaded the same E10 epoch 5 checkpoint digest and used the same frozen split, BF16, batch size four, four workers, and 64 crops. The penalty coefficient was the only configuration difference. Both completed 16 optimizer steps with zero ignored or overflow batches and 4,138 MiB peak reserved VRAM. Throughput was 11.9972 images/s for control and 11.9977 images/s for crop protection. Logs are archived in `results/phase5_dinov3/`. Full validation is pending.
 
 Verified both 10-epoch histories, their summary selections, and metrics recomputed from all 20 confusion matrices. Both arms selected epoch 5 by Weed IoU. Control reached 84.17% Weed IoU, 91.97% weed recall, 90.85% weed precision, and 0.377% crop-to-weed error (155,642 pixels). Protection reached 84.10% Weed IoU, 91.26% recall, 91.47% precision, and 0.187% crop-to-weed error (77,286 pixels). Recorded epoch durations were 11,148.13 and 11,511.83 seconds, with zero overflows or FP32 validation retries in either arm. Reports are archived in `results/phase5_dinov3/dinov3_crop_control_v1/` and `results/phase5_dinov3/dinov3_crop_protection_v1/`. Standalone diagnostics and repeated seeds are pending.
- 
+
 
 Verified the E11 standalone reports against run fingerprints, exact validation image order, class totals, and diagnostic denominators. Both reached 66.83% weed boundary F1 to two decimals. Control detected 951 of 1,983 small components (47.96%) and protection detected 939 (47.35%). Crop-to-weed counts reproduced the histories. Both reports are archived in results/phase5_dinov3/.
 
